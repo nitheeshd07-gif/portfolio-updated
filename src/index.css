@@ -1,0 +1,367 @@
+@import "tailwindcss";
+
+@theme {
+  --font-editorial: "Syne", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-manrope: "Manrope", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-poster: "Syne", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-intro: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #050505;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-padding-top: 4rem;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html,
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #2a2a2a #070707;
+    }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  *:focus-visible {
+    outline: 2px solid #e62429;
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-manrope {
+  font-family: var(--font-manrope);
+}
+
+.font-poster {
+  font-family: var(--font-poster);
+}
+
+.font-intro {
+  font-family: var(--font-intro);
+}
+
+/* Luxury Obsidian Magazine Canvas with subtle crimson rim ambient depth */
+.magazine-canvas {
+  position: relative;
+  background-color: #050505;
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(230, 36, 41, 0.11), transparent 38%),
+    radial-gradient(circle at 86% 84%, rgba(117, 0, 0, 0.14), transparent 44%);
+}
+
+.magazine-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Realistic printed magazine spine seam */
+@media (min-width: 1024px) {
+  .magazine-spine-left {
+    box-shadow: inset -28px 0 36px -28px rgba(0, 0, 0, 0.95);
+  }
+  .magazine-spine-right {
+    box-shadow: inset 28px 0 38px -28px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* Dark Obsidian Scrollbar with Repeating Spider-Man Eyes (Zero Red Bar) */
+::-webkit-scrollbar,
+html::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track,
+html::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track {
+  background-color: #060606;
+  border-left: 1px solid #161616;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='26' viewBox='0 0 28 52'%3E%3Cpath d='M3 21 Q9 23 13 28 Q12 31 8 31 Q4 30 3 21 Z' fill='%23161616'/%3E%3Cpath d='M25 21 Q19 23 15 28 Q16 31 20 31 Q24 30 25 21 Z' fill='%23161616'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-position: center;
+}
+
+::-webkit-scrollbar-thumb,
+html::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+  background-color: #141414;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='22' viewBox='0 0 28 44'%3E%3Cpath d='M2 15 Q9 18 13 24 Q12 28 7 29 Q3 27 2 15 Z' fill='%23050505' stroke='%23404040' stroke-width='1.1'/%3E%3Cpath d='M4 17 Q9 19 12 24 Q10 26 7 26 Q4 25 4 17 Z' fill='%23ffffff'/%3E%3Cpath d='M26 15 Q19 18 15 24 Q16 28 21 29 Q25 27 26 15 Z' fill='%23050505' stroke='%23404040' stroke-width='1.1'/%3E%3Cpath d='M24 17 Q19 19 16 24 Q18 26 21 26 Q24 25 24 17 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-position: center;
+  border: 2px solid #060606;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover,
+html::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #1f1f1f;
+}
+
+::-webkit-scrollbar-corner,
+html::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner {
+  background-color: #060606;
+}
+
+/* ===== SPIDER-MAN KINETIC MOTION & EDITORIAL ANIMATIONS ===== */
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes waveCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spiderSwingPendulum {
+  0%, 100% {
+    transform: translate3d(-44px, 0px, 0) rotate(13deg);
+  }
+  50% {
+    transform: translate3d(44px, 8px, 0) rotate(-13deg);
+  }
+}
+
+@keyframes spiderTraverse {
+  0% {
+    transform: translate3d(-26vw, 22px, 0) rotate(-4deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(45vw, -54px, 0) rotate(-10deg);
+    opacity: 0.85;
+  }
+  92% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(114vw, -8px, 0) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+@keyframes spiderCoverZip {
+  0% {
+    transform: translate3d(-120px, 34px, 0) rotate(-6deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.88;
+  }
+  55% {
+    transform: translate3d(180px, -22px, 0) rotate(-12deg);
+    opacity: 0.92;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(480px, -58px, 0) rotate(-4deg);
+    opacity: 0;
+  }
+}
+
+@keyframes spiderEyesFocus {
+  0%, 100% {
+    transform: scale(1, 1);
+    opacity: 0.34;
+  }
+  45% {
+    transform: scale(1.02, 0.94);
+    opacity: 0.56;
+  }
+  70% {
+    transform: scale(1.03, 0.84);
+    opacity: 0.62;
+  }
+}
+
+@keyframes spiderHangPendulum {
+  0%, 100% {
+    transform: rotate(-2.2deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(2.2deg) translateY(4px);
+  }
+}
+
+@keyframes coverFloat {
+  0%, 100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-4px, -3px, 0);
+  }
+}
+
+.animate-text-reveal {
+  animation: textReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-intro-reveal {
+  animation: textReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+.animate-wave-enter {
+  animation: waveCardIn 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-spider-hang {
+  transform-origin: 50% 0%;
+  animation: spiderHangPendulum 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-spider-swing {
+  animation: spiderSwingPendulum 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-spider-traverse {
+  animation: spiderTraverse 14s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-spider-cover-zip {
+  animation: spiderCoverZip 9.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-spider-eyes {
+  animation: spiderEyesFocus 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-cover-wave {
+  animation: coverFloat 9s ease-in-out infinite;
+}
+
+@layer components {
+
+  /* Primary button with crimson sheen on hover */
+  .wave-btn-primary {
+    position: relative;
+    overflow: hidden;
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 200ms ease,
+      box-shadow 240ms ease;
+  }
+
+  .wave-btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 80%
+    );
+    transform: translateX(-120%);
+    transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .wave-btn-primary:hover::before {
+    transform: translateX(120%);
+  }
+
+  .wave-btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px -6px rgba(230, 36, 41, 0.65);
+  }
+
+  /* Outline button with smooth crimson edge & sheen */
+  .wave-btn-outline {
+    position: relative;
+    overflow: hidden;
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms ease,
+      background-color 200ms ease,
+      color 200ms ease,
+      box-shadow 240ms ease;
+  }
+
+  .wave-btn-outline::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(230, 36, 41, 0.22) 50%,
+      transparent 80%
+    );
+    transform: translateX(-120%);
+    transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .wave-btn-outline:hover::before {
+    transform: translateX(120%);
+  }
+
+  .wave-btn-outline:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px -8px rgba(230, 36, 41, 0.45);
+  }
+
+  /* Card subtle elevation without red line bars */
+  .wave-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 240ms ease,
+      background-color 240ms ease,
+      box-shadow 300ms ease;
+  }
+
+  .wave-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 38px -16px rgba(0, 0, 0, 0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
