@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sora: "Sora", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-editorial: "Syne", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-manrope: "Manrope", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-poster: "Syne", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
@@ -35,6 +36,10 @@
     outline: 2px solid #e62429;
     outline-offset: 2px;
   }
+}
+
+.font-sora {
+  font-family: var(--font-sora);
 }
 
 .font-editorial {
@@ -267,6 +272,22 @@ html::-webkit-scrollbar-corner,
 
 .animate-cover-wave {
   animation: coverFloat 9s ease-in-out infinite;
+}
+
+@keyframes loaderParticleDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.12;
+  }
+  50% {
+    transform: translate3d(var(--drift-x, 8px), var(--drift-y, -18px), 0) scale(1.25);
+    opacity: 0.42;
+  }
+}
+
+.animate-loader-particle {
+  animation: loaderParticleDrift var(--particle-dur, 6s) ease-in-out var(--particle-delay, 0s) infinite;
+  will-change: transform, opacity;
 }
 
 @layer components {

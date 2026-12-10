@@ -11,12 +11,18 @@ import { MagazineFooterRail } from './components/MagazineFooterRail';
 import { SpiderBackdrop } from './components/SpiderBackdrop';
 import { SpiderEyesSidebar } from './components/SpiderEyesSidebar';
 import { HangingSpiderHero } from './components/HangingSpiderHero';
+import { LoadingScreen } from './components/LoadingScreen';
 import { MAGAZINE_SPREADS } from './data/magazineSpreads';
 import { resolveActiveSectionIndex } from './utils/portfolioLogic';
 
 export default function App() {
+  const [showLoader, setShowLoader] = useState(true);
   const [activeSpread, setActiveSpread] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
+
+  const handleLoaderComplete = useCallback(() => {
+    setShowLoader(false);
+  }, []);
 
   const handleSelectSection = useCallback((index: number, anchorId?: string) => {
     const clampedIndex = Math.max(0, Math.min(MAGAZINE_SPREADS.length - 1, index));
@@ -67,6 +73,7 @@ export default function App() {
 
   return (
     <div className="magazine-canvas min-h-screen text-white">
+      {showLoader && <LoadingScreen onComplete={handleLoaderComplete} />}
       <div
         aria-hidden="true"
         className="magazine-grain pointer-events-none fixed inset-0 z-0 opacity-70"
